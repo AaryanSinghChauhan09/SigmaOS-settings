@@ -1,6 +1,6 @@
 //! Settings Manager
 //!
-//! System settings management inspired by Linux Mint's settings and Omarchy's
+//! System settings management SigmaOS-native component's settings and Omarchy's
 //! configuration utilities, supporting system-wide and user settings.
 
 use std::collections::HashMap;
