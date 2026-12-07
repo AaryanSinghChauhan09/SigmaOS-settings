@@ -13,22 +13,41 @@ pub trait Component {
     fn shutdown(&mut self) -> error::Result<()>;
     fn health_check(&self) -> error::Result<()>;
 }
-pub struct SettingsComponent { service: service::Service }
-impl SettingsComponent {
-    pub fn new(config: Config) -> Self { Self { service: service::Service::new(config) } }
+pub struct SettingsComponent {
+    service: service::Service,
 }
-impl Component for SettingsComponent {
-    fn name(&self) -> &str { "sigmaos-settings" }
-    fn version(&self) -> &str { env!("CARGO_PKG_VERSION") }
-    fn initialize(&mut self) -> error::Result<()> { self.service.start() }
-    fn shutdown(&mut self) -> error::Result<()> { self.service.stop() }
-    fn health_check(&self) -> error::Result<()> {
-        if self.service.is_running() { Ok(()) }
-        else { Err(error::ComponentError::Service("settings not running".to_string())) }
+impl SettingsComponent {
+    pub fn new(config: Config) -> Self {
+        Self {
+            service: service::Service::new(config),
+        }
     }
 }
-pub mod network;
+impl Component for SettingsComponent {
+    fn name(&self) -> &str {
+        "sigmaos-settings"
+    }
+    fn version(&self) -> &str {
+        env!("CARGO_PKG_VERSION")
+    }
+    fn initialize(&mut self) -> error::Result<()> {
+        self.service.start()
+    }
+    fn shutdown(&mut self) -> error::Result<()> {
+        self.service.stop()
+    }
+    fn health_check(&self) -> error::Result<()> {
+        if self.service.is_running() {
+            Ok(())
+        } else {
+            Err(error::ComponentError::Service(
+                "settings not running".to_string(),
+            ))
+        }
+    }
+}
 pub mod display;
+pub mod network;
 pub mod sound;
 
 /// Settings subsystem error type.
@@ -54,7 +73,9 @@ pub struct SettingsStore {
 }
 
 impl SettingsStore {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
     pub fn set(&mut self, key: &str, value: String) {
         self.values.insert(key.to_string(), value);
     }

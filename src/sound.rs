@@ -13,8 +13,8 @@ pub struct AudioDevice {
 /// Sound settings panel.
 #[derive(Debug)]
 pub struct SoundPanel {
-    pub output_volume: u8,  // 0-100
-    pub input_volume: u8,   // 0-100
+    pub output_volume: u8, // 0-100
+    pub input_volume: u8,  // 0-100
     pub muted: bool,
     pub output_devices: Vec<AudioDevice>,
     pub input_devices: Vec<AudioDevice>,
@@ -40,7 +40,11 @@ impl SoundPanel {
     pub fn add_output_device(&mut self, id: impl Into<String>, name: impl Into<String>) {
         let id = id.into();
         let is_default = self.default_output_id.as_deref() == Some(&id);
-        self.output_devices.push(AudioDevice { id, name: name.into(), is_default });
+        self.output_devices.push(AudioDevice {
+            id,
+            name: name.into(),
+            is_default,
+        });
     }
 
     pub fn set_default_output(&mut self, id: impl Into<String>) {
@@ -53,12 +57,18 @@ impl SoundPanel {
 }
 
 impl SettingsPanel for SoundPanel {
-    fn id(&self) -> &str { "sound" }
-    fn title(&self) -> &str { "Sound" }
+    fn id(&self) -> &str {
+        "sound"
+    }
+    fn title(&self) -> &str {
+        "Sound"
+    }
 
     fn apply(&self, store: &mut SettingsStore) -> Result<(), SettingsError> {
         if self.output_volume > 100 || self.input_volume > 100 {
-            return Err(SettingsError::ValidationError("volume must be 0-100".into()));
+            return Err(SettingsError::ValidationError(
+                "volume must be 0-100".into(),
+            ));
         }
         store.set("sound.output_volume", self.output_volume.to_string());
         store.set("sound.input_volume", self.input_volume.to_string());

@@ -19,7 +19,11 @@ pub enum ConnectionState {
     Failed,
 }
 
-impl Default for ConnectionState { fn default() -> Self { Self::Disconnected } }
+impl Default for ConnectionState {
+    fn default() -> Self {
+        Self::Disconnected
+    }
+}
 
 impl std::fmt::Display for ConnectionState {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -47,8 +51,16 @@ impl NetworkPanel {
     /// Simulate a network scan.
     pub fn scan(&mut self) {
         self.available_networks = vec![
-            WifiNetwork { ssid: "SigmaOS-5G".into(), signal_strength: 90, secured: true },
-            WifiNetwork { ssid: "OpenNet".into(), signal_strength: 65, secured: false },
+            WifiNetwork {
+                ssid: "SigmaOS-5G".into(),
+                signal_strength: 90,
+                secured: true,
+            },
+            WifiNetwork {
+                ssid: "OpenNet".into(),
+                signal_strength: 65,
+                secured: false,
+            },
         ];
     }
 
@@ -56,7 +68,10 @@ impl NetworkPanel {
     pub fn connect(&mut self, ssid: &str) -> Result<(), SettingsError> {
         let found = self.available_networks.iter().any(|n| n.ssid == ssid);
         if !found {
-            return Err(SettingsError::ValidationError(format!("SSID '{}' not found", ssid)));
+            return Err(SettingsError::ValidationError(format!(
+                "SSID '{}' not found",
+                ssid
+            )));
         }
         self.wifi_state = ConnectionState::Connected;
         self.connected_ssid = Some(ssid.to_string());
@@ -70,12 +85,19 @@ impl NetworkPanel {
 }
 
 impl SettingsPanel for NetworkPanel {
-    fn id(&self) -> &str { "network" }
-    fn title(&self) -> &str { "Network" }
+    fn id(&self) -> &str {
+        "network"
+    }
+    fn title(&self) -> &str {
+        "Network"
+    }
 
     fn apply(&self, store: &mut SettingsStore) -> Result<(), SettingsError> {
         store.set("network.wifi_enabled", self.wifi_enabled.to_string());
-        store.set("network.ethernet_enabled", self.ethernet_enabled.to_string());
+        store.set(
+            "network.ethernet_enabled",
+            self.ethernet_enabled.to_string(),
+        );
         store.set("network.wifi_state", self.wifi_state.to_string());
         if let Some(ssid) = &self.connected_ssid {
             store.set("network.connected_ssid", ssid.clone());

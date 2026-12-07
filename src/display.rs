@@ -11,7 +11,11 @@ pub enum Orientation {
     Inverted,
 }
 
-impl Default for Orientation { fn default() -> Self { Self::Normal } }
+impl Default for Orientation {
+    fn default() -> Self {
+        Self::Normal
+    }
+}
 
 impl std::fmt::Display for Orientation {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -50,17 +54,26 @@ impl Default for DisplaySettingsPanel {
 }
 
 impl SettingsPanel for DisplaySettingsPanel {
-    fn id(&self) -> &str { "display" }
-    fn title(&self) -> &str { "Display" }
+    fn id(&self) -> &str {
+        "display"
+    }
+    fn title(&self) -> &str {
+        "Display"
+    }
 
     fn apply(&self, store: &mut SettingsStore) -> Result<(), SettingsError> {
         if self.brightness > 100 {
-            return Err(SettingsError::ValidationError("brightness must be 0-100".into()));
+            return Err(SettingsError::ValidationError(
+                "brightness must be 0-100".into(),
+            ));
         }
         if self.scale <= 0.0 {
             return Err(SettingsError::ValidationError("scale must be > 0".into()));
         }
-        store.set("display.resolution", format!("{}x{}", self.resolution.0, self.resolution.1));
+        store.set(
+            "display.resolution",
+            format!("{}x{}", self.resolution.0, self.resolution.1),
+        );
         store.set("display.refresh_hz", self.refresh_hz.to_string());
         store.set("display.orientation", self.orientation.to_string());
         store.set("display.brightness", self.brightness.to_string());
