@@ -67,7 +67,7 @@ pub enum SettingCategory {
 }
 
 impl SettingCategory {
-    pub fn from_str(s: &str) -> Option<Self> {
+    pub fn from_name(s: &str) -> Option<Self> {
         match s.to_lowercase().as_str() {
             "appearance" => Some(SettingCategory::Appearance),
             "display" => Some(SettingCategory::Display),
@@ -439,11 +439,11 @@ mod tests {
     #[test]
     fn test_setting_category_from_str() {
         assert_eq!(
-            SettingCategory::from_str("appearance"),
+            SettingCategory::from_name("appearance"),
             Some(SettingCategory::Appearance)
         );
         assert_eq!(
-            SettingCategory::from_str("network"),
+            SettingCategory::from_name("network"),
             Some(SettingCategory::Network)
         );
     }
@@ -498,7 +498,7 @@ mod tests {
     fn test_search() {
         let manager = SettingsManager::new();
         let results = manager.search("theme");
-        assert!(results.len() >= 1);
+        assert!(!results.is_empty());
     }
 
     #[test]
@@ -512,7 +512,7 @@ mod tests {
 
     #[test]
     fn test_export_import() {
-        let mut manager = SettingsManager::new();
+        let manager = SettingsManager::new();
         let exported = manager.export();
         let mut manager2 = SettingsManager::new();
         assert!(manager2.import(exported).is_ok());

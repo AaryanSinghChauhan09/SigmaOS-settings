@@ -3,18 +3,13 @@
 use crate::{SettingsError, SettingsPanel, SettingsStore};
 
 /// Display orientation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Orientation {
+    #[default]
     Normal,
     Left,
     Right,
     Inverted,
-}
-
-impl Default for Orientation {
-    fn default() -> Self {
-        Self::Normal
-    }
 }
 
 impl std::fmt::Display for Orientation {

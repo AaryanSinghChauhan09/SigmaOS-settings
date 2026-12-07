@@ -34,4 +34,7 @@ impl Service {
     pub fn is_running(&self) -> bool {
         self.status == ServiceStatus::Running
     }
+    pub fn config(&self) -> &Config {
+        &self.config
+    }
 }
