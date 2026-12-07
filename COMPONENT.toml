@@ -6,3 +6,9 @@ tier = 5
 owner = "SigmaOS Team"
 purpose = "System settings management for display, network, sound, power, and appearance"
 dependencies = ["SigmaOS-desktop"]
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-settings-manager"
+date = "2026-12-07"
+note = "Generated scaffold stub; working implementation already exists in SigmaOS-settings-manager. Repo archived (reversible via unarchive)."
