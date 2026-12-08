@@ -3,10 +3,11 @@
 //! System settings management SigmaOS-native component's settings and SigmaOS's
 //! configuration utilities, supporting system-wide and user settings.
 
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Setting value type
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum SettingValue {
     String(String),
     Integer(i64),
@@ -53,7 +54,7 @@ impl SettingValue {
 }
 
 /// Setting category
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum SettingCategory {
     Appearance,
     Display,
@@ -98,7 +99,7 @@ impl SettingCategory {
 }
 
 /// Setting entry
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SettingEntry {
     pub key: String,
     pub value: SettingValue,
@@ -137,7 +138,7 @@ impl SettingEntry {
 }
 
 /// Settings manager
-#[derive(Debug)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct SettingsManager {
     settings: HashMap<String, SettingEntry>,
 }
@@ -395,6 +396,19 @@ impl SettingsManager {
     }
 
     /// Get statistics
+    /// Persist all settings as JSON.
+    pub fn save_to(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
+        let data = serde_json::to_string_pretty(self).map_err(|e| e.to_string())?;
+        std::fs::write(path, data).map_err(|e| e.to_string())
+    }
+
+    /// Load persisted settings over the defaults (user values win).
+    pub fn load_from(path: impl AsRef<std::path::Path>) -> Result<Self, String> {
+        let data = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+        let loaded: Self = serde_json::from_str(&data).map_err(|e| e.to_string())?;
+        Ok(loaded)
+    }
+
     pub fn get_statistics(&self) -> SettingsStatistics {
         let total_settings = self.settings.len();
         let readonly_count = self.settings.values().filter(|s| s.is_readonly).count();
