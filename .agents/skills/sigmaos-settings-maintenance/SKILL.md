@@ -1,6 +1,6 @@
 ---
 name: sigmaos-settings-maintenance
-description: Maintain SigmaOS-settings (system): Maintain SigmaOS-settings implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-settings (system): Maintain SigmaOS-settings implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-settings Maintenance & Parity Skill
