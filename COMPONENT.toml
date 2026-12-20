@@ -1,5 +1,6 @@
 [component]
 name = "SigmaOS-settings"
+description = "System settings management for display, network, sound, power, and appearance"
 version = "0.1.0"
 maturity = "alpha"
 tier = 5
