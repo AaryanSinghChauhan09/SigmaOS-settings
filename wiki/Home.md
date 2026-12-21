@@ -4,7 +4,7 @@ System settings management for display, network, sound, power, and appearance
 
 ## Overview
 
-`SigmaOS-settings` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-settings` — System settings management for display, network, sound, power, and appearance. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
