@@ -5,6 +5,12 @@
 - **Implementation:** Rust crate — 10 source file(s), ~1297 non-empty LOC
 - **Tests:** `tests/` present
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-settings-manager`
+
+Generated scaffold stub; working implementation already exists in SigmaOS-settings-manager. Repo archived (reversible via unarchive).
+
 ## Build & Test
 
 ```sh
