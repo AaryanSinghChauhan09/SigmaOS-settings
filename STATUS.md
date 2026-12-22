@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** System settings UI for SigmaOS with panels for display, sound, network, privacy, and accessibility
+- **Description:** System settings management for display, network, sound, power, and appearance
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-settings` · Version `0.1.0` · Kind `settings` · Category `Desktop/UI`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
