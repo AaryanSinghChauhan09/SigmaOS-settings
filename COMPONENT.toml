@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-settings"
 description = "System settings management for display, network, sound, power, and appearance"
+language = "rust"
 license = "GPL-3.0-or-later"
 version = "0.1.0"
 maturity = "alpha"
